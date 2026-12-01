@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "sourceId": "huggingface-mistralai",
-  "lastSuccessfulAt": "2026-11-30T11:32:09.975Z",
+  "lastSuccessfulAt": "2026-12-01T19:12:47.410Z",
   "cursor": {
-    "timestamp": "2026-11-24T10:24:20.000Z",
+    "timestamp": "2026-12-01T16:42:58.000Z",
     "externalIdsAtTimestamp": [
-      "69a85ff6e0e5efb4f123e368"
+      "6afd807edf50a30dd18ca7da"
     ]
   }
 }
