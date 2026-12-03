@@ -49,9 +49,9 @@ monitors:
       - jikan
       - myanimelist
       - public-api
-    enabled: true
+    enabled: false
     createdAt: 2026-07-26T10:46:28.704Z
-    updatedAt: 2026-10-13T07:32:43.000Z
+    updatedAt: 2026-12-03T05:35:07.892Z
   - id: api-api-open-meteo-com-v1-forecast
     displayName: Open-Meteo — New York Current Weather
     description: Checks current weather retrieval for New York City through Open-Meteo.
@@ -103,6 +103,22 @@ monitors:
     enabled: true
     createdAt: 2026-07-28T03:23:30.214Z
     updatedAt: 2026-07-28T03:23:30.214Z
+  - id: api-jikan-lucashdo-com-health
+    displayName: MyAnimeList via Jikan Edge
+    url: https://jikan.lucashdo.com/health
+    method: GET
+    expectedStatuses:
+      - 200
+    timeoutMs: 10000
+    degradedAfterMs: 1500
+    categoryId: developer-tool
+    tags:
+      - anime
+      - jikan-edge
+      - myanimelist
+    enabled: true
+    createdAt: 2026-12-03T05:35:23.008Z
+    updatedAt: 2026-12-03T05:35:23.008Z
   - id: api-pokeapi-co-api-v2-pokemon-pikachu
     displayName: PokéAPI
     description: Retrieves Pikachu from the public Pokémon API.
