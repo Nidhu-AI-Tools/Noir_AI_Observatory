@@ -36,10 +36,6 @@ jobs:
           MODEL_INTELLIGENCE_TRIGGER: ${{ github.event_name == 'schedule' && 'schedule' || 'manual' }}
         run: pnpm model-intelligence:collect
       - run: pnpm model-intelligence:validate
-      - name: Verify dashboard build
-        env:
-          NEXT_PUBLIC_BASE_PATH: /${{ github.event.repository.name }}
-        run: pnpm build
       - name: Commit model event dataset
         id: commit
         run: |

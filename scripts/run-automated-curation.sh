@@ -6,6 +6,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
 CURATION_DATE="${CURATION_DATE:-$(TZ=Asia/Kolkata date +%F)}"
 NOTE_PATH="data/curation/${CURATION_DATE:0:4}/${CURATION_DATE:5:2}/${CURATION_DATE:8:2}.md"
+RECOVERY_PATH=".noir/curation/recovery/$CURATION_DATE.md"
 DAILY_BRANCH="${NOIR_DAILY_BRIEFING_BRANCH:-noir-daily-briefings}"
 
 write_output() {
@@ -65,6 +66,23 @@ if [[ -f "$NOTE_PATH" ]] && grep -q '^status: published$' "$NOTE_PATH"; then
   exit 0
 fi
 
+preserve_untracked_draft() {
+  if [[ -f "$NOTE_PATH" ]] && ! git cat-file -e "HEAD:$NOTE_PATH" 2>/dev/null; then
+    mkdir -p "$(dirname "$RECOVERY_PATH")"
+    mv -- "$NOTE_PATH" "$RECOVERY_PATH"
+    git restore --staged -- "$NOTE_PATH" 2>/dev/null || true
+    log "Saved unfinished draft to $RECOVERY_PATH"
+  fi
+}
+
+trap preserve_untracked_draft EXIT
+
+if [[ ! -f "$NOTE_PATH" && -f "$RECOVERY_PATH" ]]; then
+  mkdir -p "$(dirname "$NOTE_PATH")"
+  cp -- "$RECOVERY_PATH" "$NOTE_PATH"
+  log "Resuming saved draft for $CURATION_DATE"
+fi
+
 if [[ ! -f "$NOTE_PATH" ]]; then
   "$SCRIPT_DIR/ensure-ollama.sh"
   corepack pnpm curation:doctor
@@ -80,12 +98,18 @@ fi
 corepack pnpm curation:validate
 corepack pnpm check
 
+# Keep a copy in case the local commit succeeds but the push fails.
+mkdir -p "$(dirname "$RECOVERY_PATH")"
+cp -- "$NOTE_PATH" "$RECOVERY_PATH"
 git add -- "$NOTE_PATH"
 if ! git diff --cached --quiet; then
   git commit -m "curation: prepare daily briefing for $CURATION_DATE"
 fi
 
 git push --force-with-lease="refs/heads/$DAILY_BRANCH" origin "HEAD:$DAILY_BRANCH"
+if [[ -f "$RECOVERY_PATH" ]]; then
+  unlink "$RECOVERY_PATH"
+fi
 log "PASS pushed $DAILY_BRANCH at $(git rev-parse --short HEAD)"
 write_output has_note true
 write_output note_date "$CURATION_DATE"

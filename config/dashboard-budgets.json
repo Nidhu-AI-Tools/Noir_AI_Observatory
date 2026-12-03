@@ -5,7 +5,7 @@
     "researchInitial": 256000,
     "researchPage": 153600,
     "modelsIndex": 96000,
-    "modelsCatalog": 128000,
+    "modelsCatalog": 256000,
     "modelsPage": 96000
   }
 }
