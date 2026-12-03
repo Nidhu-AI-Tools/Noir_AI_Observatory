@@ -82,9 +82,11 @@ export async function probeMonitor(
         vantage: options.vantage ?? "local",
       });
     } catch (error) {
-      if (attempt === MAX_RETRIES) {
+      const message = sanitized(error);
+      const rejectedRedirect =
+        message.startsWith("redirect-") || message === "unsafe-redirect";
+      if (rejectedRedirect || attempt === MAX_RETRIES) {
         const finished = clock();
-        const message = sanitized(error);
         return healthCheckSchema.parse({
           schemaVersion: 1,
           id: `${monitor.id}:${runId}`,

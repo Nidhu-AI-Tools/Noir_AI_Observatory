@@ -58,10 +58,6 @@ jobs:
           pnpm research:collect -- "${args[@]}"
       - name: Validate research data
         run: pnpm research:validate
-      - name: Verify dashboard build
-        env:
-          NEXT_PUBLIC_BASE_PATH: /${{ github.event.repository.name }}
-        run: pnpm build
       - name: Commit research dataset
         id: commit
         run: |

@@ -89,15 +89,19 @@ describe("API monitoring", () => {
     expect(timeout).toMatchObject({ status: "down", errorCode: "timeout" });
   });
   it("rejects redirects to a different host", async () => {
+    const requestedUrls: string[] = [];
     const check = await probeMonitor(monitor, "run-5", {
-      fetcher: async () =>
-        new Response(null, {
+      fetcher: async (url) => {
+        requestedUrls.push(url);
+        return new Response(null, {
           status: 302,
           headers: { location: "https://attacker.example/" },
-        }),
+        });
+      },
       clock: clock(0, 10),
     });
     expect(check).toMatchObject({ status: "down", errorCode: "redirect" });
+    expect(requestedUrls).toEqual([monitor.url]);
   });
   it("treats endpoint downtime as successful monitoring data", async () => {
     const checks: HealthCheck[] = [];
