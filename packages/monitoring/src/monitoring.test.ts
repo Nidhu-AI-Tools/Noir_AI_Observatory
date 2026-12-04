@@ -13,6 +13,7 @@ import type {
 import { describe, expect, it } from "vitest";
 
 import { probeMonitor } from "./probe";
+import { monitorsNeedingHealthCheck } from "./freshness";
 import { MonitorRunner } from "./monitor-runner";
 
 const monitor: MonitorConfig = monitorConfigSchema.parse({
@@ -35,6 +36,45 @@ function clock(...milliseconds: number[]) {
 }
 
 describe("API monitoring", () => {
+  it("recovers only when an enabled monitor lacks a recent observation", async () => {
+    const now = new Date("2026-12-04T12:00:00Z");
+    const second = { ...monitor, id: "api-other" };
+    const registry = {
+      version: 1 as const,
+      monitors: [
+        monitor,
+        second,
+        { ...monitor, id: "api-disabled", enabled: false },
+      ],
+    };
+    const recentFailure = await probeMonitor(monitor, "targeted", {
+      fetcher: async () => new Response(null, { status: 503 }),
+      clock: clock(now.valueOf()),
+    });
+    const boundary = new Date(now.valueOf() - 9 * 60 * 60 * 1000);
+    const olderCheck = {
+      ...recentFailure,
+      monitorId: second.id,
+      checkedAt: boundary.toISOString(),
+    };
+    expect(monitorsNeedingHealthCheck(registry, [], now)).toEqual([
+      monitor.id,
+      second.id,
+    ]);
+    expect(monitorsNeedingHealthCheck(registry, [recentFailure], now)).toEqual([
+      second.id,
+    ]);
+    expect(
+      monitorsNeedingHealthCheck(registry, [recentFailure, olderCheck], now),
+    ).toEqual([]);
+    expect(
+      monitorsNeedingHealthCheck(
+        registry,
+        [recentFailure, olderCheck],
+        new Date(now.valueOf() + 1),
+      ),
+    ).toEqual([second.id]);
+  });
   it("rejects private, non-HTTPS, credential-bearing, and invalid thresholds", () => {
     for (const url of [
       "http://example.com",

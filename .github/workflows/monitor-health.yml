@@ -3,6 +3,7 @@ name: Monitor API health
 on:
   schedule:
     - cron: "23 */6 * * *"
+    - cron: "53 3,9,15,21 * * *"
   workflow_dispatch:
     inputs:
       monitor:
@@ -17,7 +18,7 @@ permissions:
 
 concurrency:
   group: repository-data-updates
-  cancel-in-progress: false
+  queue: max
 
 jobs:
   monitor:
@@ -40,21 +41,22 @@ jobs:
       - name: Validate monitor registry
         run: pnpm monitor:validate
       - name: Check endpoints
+        id: check
         env:
           HEALTH_RUN_ID: ${{ github.run_id }}-${{ github.run_attempt }}
           HEALTH_TRIGGER: ${{ github.event_name == 'schedule' && 'schedule' || 'manual' }}
           MONITOR_ID: ${{ inputs.monitor }}
+          RECOVERY_SLOT: ${{ github.event_name == 'schedule' && github.event.schedule == '53 3,9,15,21 * * *' }}
         run: |
           args=()
           if [[ -n "$MONITOR_ID" ]]; then args+=(--monitor "$MONITOR_ID"); fi
+          if [[ "$RECOVERY_SLOT" == "true" ]]; then args+=(--if-stale); fi
           pnpm health:run -- "${args[@]}"
       - name: Validate health data
+        if: steps.check.outputs.skipped != 'true'
         run: pnpm health:validate
-      - name: Verify dashboard build
-        env:
-          NEXT_PUBLIC_BASE_PATH: /${{ github.event.repository.name }}
-        run: pnpm build
       - name: Commit health dataset
+        if: steps.check.outputs.skipped != 'true'
         id: commit
         run: |
           git config user.name "github-actions[bot]"

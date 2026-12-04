@@ -1,6 +1,10 @@
 import { randomUUID } from "node:crypto";
+import { appendFile } from "node:fs/promises";
 
-import { MonitorRunner } from "../packages/monitoring/src/index";
+import {
+  MonitorRunner,
+  monitorsNeedingHealthCheck,
+} from "../packages/monitoring/src/index";
 import {
   JsonHealthRunReportStore,
   JsonlHealthCheckStore,
@@ -22,9 +26,31 @@ async function main() {
     )
   )
     throw new Error(`Invalid health trigger: ${trigger}`);
+  const registry = new YamlMonitorRegistryStore(root);
+  const checks = new JsonlHealthCheckStore(root);
+  if (process.argv.includes("--if-stale")) {
+    if (monitorId)
+      throw new Error("A freshness recovery run must check all monitors.");
+    const needed = monitorsNeedingHealthCheck(
+      await registry.read(),
+      await checks.readAll(),
+      new Date(),
+    );
+    if (!needed.length) {
+      console.log(
+        "All enabled monitors have observations within the last nine hours.",
+      );
+      if (process.env.GITHUB_OUTPUT)
+        await appendFile(process.env.GITHUB_OUTPUT, "skipped=true\n");
+      return;
+    }
+    console.log(
+      `Recovering stale or missing health observations for: ${needed.join(", ")}`,
+    );
+  }
   const result = await new MonitorRunner(
-    new YamlMonitorRegistryStore(root),
-    new JsonlHealthCheckStore(root),
+    registry,
+    checks,
     new JsonHealthRunReportStore(root),
   ).run({
     runId: process.env.HEALTH_RUN_ID ?? randomUUID(),

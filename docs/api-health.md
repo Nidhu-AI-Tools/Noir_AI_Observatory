@@ -28,7 +28,9 @@ An unexpected status, timeout, or network error becomes a `down` sample. It does
 
 ## Automation and data
 
-The **Monitor API health** workflow runs at minute 23 every six hours and supports manual execution for all monitors or one monitor ID. Collection and health workflows share a non-cancelling repository-write concurrency group.
+The **Monitor API health** workflow runs at minute 23 every six hours and supports manual execution for all monitors or one monitor ID. At 03:53, 09:53, 15:53, and 21:53 UTC, a recovery run checks all monitors only if an enabled monitor has no sample within nine hours. The recovery decision uses the latest committed samples after the run acquires the shared repository-write slot.
+
+The workflow commits validated samples and reports before building the dashboard. The dashboard marks results stale after 15 hours and displays the last recorded outcome and timestamp separately.
 
 Samples and reports are committed under:
 
