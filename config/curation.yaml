@@ -7,7 +7,7 @@ ollama:
   timeoutMs: 180000
   temperature: 0.2
   contextTokens: 16384
-  maxOutputTokens: 1200
+  maxOutputTokens: 2400
 selection:
   lookbackHours: 48
   maxCandidates: 12

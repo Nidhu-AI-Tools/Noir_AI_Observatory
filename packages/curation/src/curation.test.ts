@@ -259,6 +259,43 @@ describe("daily curation", () => {
     });
   });
 
+  it.each(["malformed", "length", "invalid-schema", "twice"] as const)(
+    "handles Ollama generation failure: %s",
+    async (scenario) => {
+      const budgets: number[] = [];
+      const fetcher: typeof fetch = async (input, init) => {
+        if (String(input).endsWith("/api/tags"))
+          return Response.json({ models: [{ name: "qwen3.5:9b" }] });
+        budgets.push(JSON.parse(String(init?.body)).options.num_predict);
+        if (budgets.length === 1 || scenario === "twice")
+          return Response.json({
+            done_reason: scenario === "length" ? "length" : "stop",
+            eval_count: 42,
+            message: {
+              content:
+                scenario === "invalid-schema" ? "{}" : '{"summary":"unfinished',
+            },
+          });
+        return Response.json({ message: { content: JSON.stringify(output) } });
+      };
+      const provider = new OllamaCurationProvider(
+        "qwen3.5:9b",
+        "http://127.0.0.1:11434",
+        10_000,
+        fetcher,
+      );
+      const job = new CurationService().draft(context, config, provider);
+      if (scenario === "twice")
+        await expect(job).rejects.toThrow("malformed JSON");
+      else await expect(job).resolves.toMatchObject({ sourceIds: [paper.id] });
+      const budget = config.ollama.maxOutputTokens;
+      expect(budgets).toEqual([
+        budget,
+        scenario === "length" ? budget + 1200 : budget,
+      ]);
+    },
+  );
+
   it("retries Ollama once when source binding validation fails", async () => {
     let attempts = 0;
     const provider = {
