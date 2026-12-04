@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "sourceId": "huggingface-qwen",
-  "lastSuccessfulAt": "2026-12-03T00:25:47.144Z",
+  "lastSuccessfulAt": "2026-12-04T03:08:57.709Z",
   "cursor": {
-    "timestamp": "2026-11-20T06:46:42.000Z",
+    "timestamp": "2026-12-04T01:54:44.000Z",
     "externalIdsAtTimestamp": [
-      "66cee7970454d6467b65060e"
+      "6b10d814cba5042dc07f455b"
     ]
   }
 }

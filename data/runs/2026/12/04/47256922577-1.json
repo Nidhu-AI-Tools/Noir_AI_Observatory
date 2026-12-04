@@ -1,0 +1,248 @@
+{
+  "schemaVersion": 1,
+  "runId": "47256922577-1",
+  "trigger": "schedule",
+  "startedAt": "2026-12-04T03:08:49.594Z",
+  "finishedAt": "2026-12-04T03:08:57.710Z",
+  "status": "success",
+  "totals": {
+    "configured": 13,
+    "attempted": 13,
+    "succeeded": 13,
+    "failed": 0,
+    "skipped": 0,
+    "observations": 32
+  },
+  "sources": [
+    {
+      "sourceId": "github-ollama-ollama",
+      "status": "success",
+      "durationMs": 1419,
+      "observations": 0,
+      "cursorBefore": {
+        "timestamp": "2026-11-28T23:06:39Z",
+        "externalIdsAtTimestamp": [
+          "461309308"
+        ]
+      },
+      "cursorAfter": {
+        "timestamp": "2026-11-28T23:06:39Z",
+        "externalIdsAtTimestamp": [
+          "461309308"
+        ]
+      }
+    },
+    {
+      "sourceId": "github-ggml-org-llama-cpp",
+      "status": "success",
+      "durationMs": 1920,
+      "observations": 22,
+      "cursorBefore": {
+        "timestamp": "2026-12-02T21:19:57Z",
+        "externalIdsAtTimestamp": [
+          "466907709"
+        ]
+      },
+      "cursorAfter": {
+        "timestamp": "2026-12-03T23:47:15Z",
+        "externalIdsAtTimestamp": [
+          "468500224"
+        ]
+      }
+    },
+    {
+      "sourceId": "github-huggingface-transformers",
+      "status": "success",
+      "durationMs": 691,
+      "observations": 1,
+      "cursorBefore": {
+        "timestamp": "2026-12-02T17:30:34Z",
+        "externalIdsAtTimestamp": [
+          "466646567"
+        ]
+      },
+      "cursorAfter": {
+        "timestamp": "2026-12-04T02:09:29Z",
+        "externalIdsAtTimestamp": [
+          "468586300"
+        ]
+      }
+    },
+    {
+      "sourceId": "github-langchain-ai-langchain",
+      "status": "success",
+      "durationMs": 672,
+      "observations": 3,
+      "cursorBefore": {
+        "timestamp": "2026-11-25T21:52:39Z",
+        "externalIdsAtTimestamp": [
+          "458690245"
+        ]
+      },
+      "cursorAfter": {
+        "timestamp": "2026-12-03T17:02:17Z",
+        "externalIdsAtTimestamp": [
+          "468069608"
+        ]
+      }
+    },
+    {
+      "sourceId": "github-langfuse-langfuse",
+      "status": "success",
+      "durationMs": 575,
+      "observations": 1,
+      "cursorBefore": {
+        "timestamp": "2026-12-02T17:04:08Z",
+        "externalIdsAtTimestamp": [
+          "466634020"
+        ]
+      },
+      "cursorAfter": {
+        "timestamp": "2026-12-03T16:40:46Z",
+        "externalIdsAtTimestamp": [
+          "468043296"
+        ]
+      }
+    },
+    {
+      "sourceId": "github-qdrant-qdrant",
+      "status": "success",
+      "durationMs": 806,
+      "observations": 0,
+      "cursorBefore": {
+        "timestamp": "2026-12-01T12:51:01Z",
+        "externalIdsAtTimestamp": [
+          "464652665"
+        ]
+      },
+      "cursorAfter": {
+        "timestamp": "2026-12-01T12:51:01Z",
+        "externalIdsAtTimestamp": [
+          "464652665"
+        ]
+      }
+    },
+    {
+      "sourceId": "github-vllm-project-vllm",
+      "status": "success",
+      "durationMs": 1378,
+      "observations": 0,
+      "cursorBefore": {
+        "timestamp": "2026-11-16T23:22:00Z",
+        "externalIdsAtTimestamp": [
+          "447739190"
+        ]
+      },
+      "cursorAfter": {
+        "timestamp": "2026-11-16T23:22:00Z",
+        "externalIdsAtTimestamp": [
+          "447739190"
+        ]
+      }
+    },
+    {
+      "sourceId": "huggingface-deepseek-ai",
+      "status": "success",
+      "durationMs": 98,
+      "observations": 0,
+      "cursorBefore": {
+        "timestamp": "2026-11-10T02:22:56.000Z",
+        "externalIdsAtTimestamp": [
+          "6ad2e0265a59c8bc18707765"
+        ]
+      },
+      "cursorAfter": {
+        "timestamp": "2026-11-10T02:22:56.000Z",
+        "externalIdsAtTimestamp": [
+          "6ad2e0265a59c8bc18707765"
+        ]
+      }
+    },
+    {
+      "sourceId": "huggingface-google",
+      "status": "success",
+      "durationMs": 116,
+      "observations": 2,
+      "cursorBefore": {
+        "timestamp": "2026-12-01T13:21:17.000Z",
+        "externalIdsAtTimestamp": [
+          "6ab888c7a8842e5c1f13989f"
+        ]
+      },
+      "cursorAfter": {
+        "timestamp": "2026-12-03T17:49:43.000Z",
+        "externalIdsAtTimestamp": [
+          "6b0ea1dd0d53138214429798"
+        ]
+      }
+    },
+    {
+      "sourceId": "huggingface-meta-llama",
+      "status": "success",
+      "durationMs": 104,
+      "observations": 0,
+      "cursorBefore": {
+        "timestamp": "2026-07-26T09:31:15.158Z",
+        "externalIdsAtTimestamp": []
+      },
+      "cursorAfter": {
+        "timestamp": "2026-07-26T09:31:15.158Z",
+        "externalIdsAtTimestamp": []
+      }
+    },
+    {
+      "sourceId": "huggingface-mistralai",
+      "status": "success",
+      "durationMs": 100,
+      "observations": 0,
+      "cursorBefore": {
+        "timestamp": "2026-12-01T16:42:58.000Z",
+        "externalIdsAtTimestamp": [
+          "6afd807edf50a30dd18ca7da"
+        ]
+      },
+      "cursorAfter": {
+        "timestamp": "2026-12-01T16:42:58.000Z",
+        "externalIdsAtTimestamp": [
+          "6afd807edf50a30dd18ca7da"
+        ]
+      }
+    },
+    {
+      "sourceId": "huggingface-nvidia",
+      "status": "success",
+      "durationMs": 114,
+      "observations": 1,
+      "cursorBefore": {
+        "timestamp": "2026-12-02T21:57:42.000Z",
+        "externalIdsAtTimestamp": [
+          "6ac6ccad2864632072c0f604"
+        ]
+      },
+      "cursorAfter": {
+        "timestamp": "2026-12-03T00:59:17.000Z",
+        "externalIdsAtTimestamp": [
+          "6b0db3eeb313ddf2abc8cce3"
+        ]
+      }
+    },
+    {
+      "sourceId": "huggingface-qwen",
+      "status": "success",
+      "durationMs": 86,
+      "observations": 2,
+      "cursorBefore": {
+        "timestamp": "2026-11-20T06:46:42.000Z",
+        "externalIdsAtTimestamp": [
+          "66cee7970454d6467b65060e"
+        ]
+      },
+      "cursorAfter": {
+        "timestamp": "2026-12-04T01:54:44.000Z",
+        "externalIdsAtTimestamp": [
+          "6b10d814cba5042dc07f455b"
+        ]
+      }
+    }
+  ]
+}
