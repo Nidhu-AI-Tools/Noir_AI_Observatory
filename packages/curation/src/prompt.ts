@@ -17,6 +17,7 @@ Rules:
 - Do not claim that a latest model is the best model.
 - API status is a sampled observation, not an SLA.
 - Select at most ${config.output.maxHighlights} highlights.
+- Aim for one short sentence in each highlight summary and one in each whyItMatters.
 - Keep the overall summary within ${config.output.maxSummaryCharacters} characters.
 - Keep each whyItMatters within ${config.output.maxSignificanceCharacters} characters.
 - Return only JSON matching this schema:

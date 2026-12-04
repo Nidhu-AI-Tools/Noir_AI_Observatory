@@ -7,6 +7,7 @@ import {
 } from "@noir/core";
 
 import { contextHash } from "./identity";
+import { OllamaOutputError } from "./ollama-adapter";
 import type { CurationProvider } from "./provider";
 import { deduplicateHighlightSources, validateModelOutput } from "./validation";
 
@@ -22,13 +23,33 @@ export class CurationService {
     let finalGenerated:
       Awaited<ReturnType<CurationProvider["generate"]>> | undefined;
     let finalError: unknown;
+    let generationConfig = config;
     for (let attempt = 1; attempt <= attempts; attempt += 1) {
-      const generated = await provider.generate(context, config);
+      finalGenerated = undefined;
       try {
-        return validateModelOutput(generated, context, config);
+        finalGenerated = await provider.generate(context, generationConfig);
+        return validateModelOutput(finalGenerated, context, config);
       } catch (error) {
-        finalGenerated = generated;
+        if (!finalGenerated && !(error instanceof OllamaOutputError))
+          throw error;
         finalError = error;
+        if (attempt < attempts) {
+          console.warn(
+            `Curation attempt ${attempt}/${attempts} failed. Retrying: ${error instanceof OllamaOutputError ? error.message : "Evidence validation failed."}`,
+          );
+          if (error instanceof OllamaOutputError && error.tokenLimitReached) {
+            generationConfig = {
+              ...config,
+              ollama: {
+                ...config.ollama,
+                maxOutputTokens: Math.min(
+                  8192,
+                  config.ollama.maxOutputTokens + 1200,
+                ),
+              },
+            };
+          }
+        }
       }
     }
 

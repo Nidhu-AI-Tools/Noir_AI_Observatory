@@ -12,6 +12,26 @@ import {
 
 type Fetcher = typeof fetch;
 
+export class OllamaOutputError extends Error {
+  constructor(
+    reason: string,
+    stopReason?: "stop" | "length",
+    generatedTokens?: number,
+  ) {
+    const details = [
+      ...(stopReason ? [`stop reason: ${stopReason}`] : []),
+      ...(generatedTokens === undefined
+        ? []
+        : [`generated tokens: ${generatedTokens}`]),
+    ];
+    super(
+      `Ollama ${reason}${details.length ? ` (${details.join(", ")})` : ""}.`,
+    );
+    this.tokenLimitReached = stopReason === "length";
+  }
+  readonly tokenLimitReached: boolean;
+}
+
 function validateLoopbackBaseUrl(value: string) {
   const url = new URL(value);
   if (
@@ -30,10 +50,12 @@ function validateLoopbackBaseUrl(value: string) {
 async function responseMessage(response: Response) {
   const body = await response.text();
   if (!response.ok)
-    throw new Error(
-      `Ollama request failed with HTTP ${response.status}: ${body.slice(0, 500)}`,
-    );
-  return JSON.parse(body) as unknown;
+    throw new Error(`Ollama request failed with HTTP ${response.status}.`);
+  try {
+    return JSON.parse(body) as unknown;
+  } catch {
+    throw new OllamaOutputError("returned an invalid API response");
+  }
 }
 
 export class OllamaCurationProvider implements CurationProvider {
@@ -108,9 +130,45 @@ export class OllamaCurationProvider implements CurationProvider {
     });
     const value = (await responseMessage(response)) as {
       message?: { content?: string };
-    };
-    if (!value.message?.content)
-      throw new Error("Ollama response omitted message content.");
-    return curationModelOutputSchema.parse(JSON.parse(value.message.content));
+      done_reason?: string;
+      eval_count?: number;
+    } | null;
+    const stopReason =
+      value?.done_reason === "length" || value?.done_reason === "stop"
+        ? value.done_reason
+        : undefined;
+    const generatedTokens =
+      typeof value?.eval_count === "number" ? value.eval_count : undefined;
+    if (stopReason === "length")
+      throw new OllamaOutputError(
+        "reached its output limit",
+        stopReason,
+        generatedTokens,
+      );
+    const content = value?.message?.content;
+    if (typeof content !== "string" || !content.trim())
+      throw new OllamaOutputError(
+        "returned no message content",
+        stopReason,
+        generatedTokens,
+      );
+    let parsed: unknown;
+    try {
+      parsed = JSON.parse(content);
+    } catch {
+      throw new OllamaOutputError(
+        "returned malformed JSON",
+        stopReason,
+        generatedTokens,
+      );
+    }
+    const result = curationModelOutputSchema.safeParse(parsed);
+    if (!result.success)
+      throw new OllamaOutputError(
+        "returned JSON that does not match the curation schema",
+        stopReason,
+        generatedTokens,
+      );
+    return result.data;
   }
 }
