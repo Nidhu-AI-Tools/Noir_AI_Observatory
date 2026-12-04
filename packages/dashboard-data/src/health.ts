@@ -93,7 +93,7 @@ function window(
     p95LatencyMs: percentile(latencies, 0.95),
   };
 }
-function status(
+export function healthMonitorStatus(
   enabled: boolean,
   last: HealthCheck | undefined,
   now: number,
@@ -146,7 +146,7 @@ export function buildHealthDashboardData(
           ? { linkedSourceId: monitor.linkedSourceId }
           : {}),
         enabled: monitor.enabled,
-        status: status(monitor.enabled, last, now),
+        status: healthMonitorStatus(monitor.enabled, last, now),
         ...(last ? { lastCheck: last } : {}),
         consecutiveFailures,
         windows: {

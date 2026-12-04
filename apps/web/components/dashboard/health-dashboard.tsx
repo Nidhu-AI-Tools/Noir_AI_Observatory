@@ -6,6 +6,7 @@ import type {
   HealthMonitorDetailData,
   HealthMonitorSummary,
 } from "@noir/dashboard-data";
+import { healthMonitorStatus } from "@noir/dashboard-data";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 
@@ -52,6 +53,11 @@ export function HealthDashboard() {
   const [category, setCategory] = useState("all");
   const [tag, setTag] = useState("all");
   const [selected, setSelected] = useState("");
+  const [now, setNow] = useState(Date.now);
+  useEffect(() => {
+    const timer = window.setInterval(() => setNow(Date.now()), 60_000);
+    return () => window.clearInterval(timer);
+  }, []);
   useEffect(() => {
     queueMicrotask(() =>
       setSelected(
@@ -69,9 +75,17 @@ export function HealthDashboard() {
       `${window.location.pathname}${parameters.size ? `?${parameters}` : ""}`,
     );
   }, [selected]);
+  const currentMonitors = useMemo(
+    () =>
+      data?.monitors.map((monitor) => ({
+        ...monitor,
+        status: healthMonitorStatus(monitor.enabled, monitor.lastCheck, now),
+      })) ?? [],
+    [data, now],
+  );
   const monitors = useMemo(
     () =>
-      data?.monitors.filter((monitor) => {
+      currentMonitors.filter((monitor) => {
         const text = query.trim().toLowerCase();
         return (
           (!text ||
@@ -82,27 +96,31 @@ export function HealthDashboard() {
           (category === "all" || monitor.category.id === category) &&
           (tag === "all" || monitor.tags.includes(tag))
         );
-      }) ?? [],
-    [category, data, query, status, tag],
+      }),
+    [category, currentMonitors, query, status, tag],
   );
   if (!data)
     return (
       <GeneratedDataState error={error} loading={loading} onRetry={retry} />
     );
   if (selected)
-    return <MonitorDetail id={selected} onBack={() => setSelected("")} />;
+    return (
+      <MonitorDetail id={selected} now={now} onBack={() => setSelected("")} />
+    );
+  const count = (status: DashboardHealthStatus) =>
+    currentMonitors.filter((monitor) => monitor.status === status).length;
   return (
     <div className="space-y-6">
       <section
         className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5"
         aria-label="API health statistics"
       >
-        <MetricCard label="Healthy" value={data.summary.healthy} />
-        <MetricCard label="Degraded" value={data.summary.degraded} />
-        <MetricCard label="Down" value={data.summary.down} />
+        <MetricCard label="Healthy" value={count("healthy")} />
+        <MetricCard label="Degraded" value={count("degraded")} />
+        <MetricCard label="Down" value={count("down")} />
         <MetricCard
           label="Stale or unknown"
-          value={data.summary.stale + data.summary.unknown}
+          value={count("stale") + count("unknown")}
         />
         <MetricCard
           label="Observed availability · 24h"
@@ -238,7 +256,7 @@ function MonitorCard({
       <div className="mt-4 flex items-center justify-between gap-3 text-xs text-[var(--muted)]">
         <span>
           {monitor.lastCheck
-            ? `Last checked ${formatDateTime(monitor.lastCheck.checkedAt)}`
+            ? `Last check: ${labels[monitor.lastCheck.status]} · ${formatDateTime(monitor.lastCheck.checkedAt)}`
             : "Never checked"}
         </span>
         <span>
@@ -268,7 +286,15 @@ function MonitorCard({
   );
 }
 
-function MonitorDetail({ id, onBack }: { id: string; onBack: () => void }) {
+function MonitorDetail({
+  id,
+  now,
+  onBack,
+}: {
+  id: string;
+  now: number;
+  onBack: () => void;
+}) {
   const { data, error, loading, retry } =
     useGeneratedData<HealthMonitorDetailData>(
       `/generated/health/monitors/${id}.json`,
@@ -287,6 +313,7 @@ function MonitorDetail({ id, onBack }: { id: string; onBack: () => void }) {
       </>
     );
   const monitor = data.monitor;
+  const status = healthMonitorStatus(monitor.enabled, monitor.lastCheck, now);
   return (
     <div className="space-y-6">
       <button
@@ -314,11 +341,14 @@ function MonitorDetail({ id, onBack }: { id: string; onBack: () => void }) {
               {monitor.url}
             </a>
           </div>
-          <StatusBadge
-            label={labels[monitor.status]}
-            tone={tone(monitor.status)}
-          />
+          <StatusBadge label={labels[status]} tone={tone(status)} />
         </div>
+        {monitor.lastCheck && (
+          <p className="mt-4 text-xs text-[var(--muted)]">
+            Last check: {labels[monitor.lastCheck.status]} ·{" "}
+            {formatDateTime(monitor.lastCheck.checkedAt)}
+          </p>
+        )}
       </section>
       <section>
         <h3 className="text-lg font-semibold text-white">Recent checks</h3>
