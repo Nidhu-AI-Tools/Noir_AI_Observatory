@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "runId": "47530065220-1",
+  "trigger": "schedule",
+  "startedAt": "2026-12-05T14:21:48.469Z",
+  "finishedAt": "2026-12-05T14:21:48.666Z",
+  "status": "success",
+  "totals": {
+    "observations": 2994,
+    "eligible": 768,
+    "produced": 23,
+    "duplicates": 745,
+    "manualModels": 0,
+    "failed": 0
+  },
+  "eventIds": [
+    "model-event-5fb54bbb49bb830b9977247a8fd5ec4b",
+    "model-event-b8a63abde49a82b002f415c167df6a96",
+    "model-event-557512fa387bd5704762addd99a6b3ba",
+    "model-event-cfb93ade8f4659acd3d89aabfd31225a",
+    "model-event-5b96128492b9f3cf1abd3bff56a5e77b",
+    "model-event-1c07d370c2aa7c6188e23caf2a19a4f6",
+    "model-event-ef32ad3ee8a8a8955e1bcc2de51a39f4",
+    "model-event-4c3a68ec7ab685171a5c936daf6a0e0a",
+    "model-event-5ce3acfe9aafbe4c31af3689bf1dbb4b",
+    "model-event-e9274a79d54070ee2f5bb12e6b113667",
+    "model-event-3b49fe41a7db9a84491a6f29e4962b52",
+    "model-event-f65081bb7884c141ac163554473864f8",
+    "model-event-dc4d27353fcd6ca3f8978c5da2da438f",
+    "model-event-790a56cbc4499099961152658bf94281",
+    "model-event-06cd397869368ff37bc466da201a17e7",
+    "model-event-7db0e16d9a2d87942f047220a2a09ffc",
+    "model-event-9cd562a56f19e262961512a19892ed26",
+    "model-event-2c1fcbe36dddc5514cbffc700607ce54",
+    "model-event-05f2916ad2528f33fd5cba49fde3be4e",
+    "model-event-66aa5005925bc066f439fd354d24c8e7",
+    "model-event-2afe98567b64de3382f1f60486cbe227",
+    "model-event-672507bde0c76f1ac4d5ae1090d629af",
+    "model-event-f896f6feaa8cfa91a6a778a22bf6528f"
+  ],
+  "errors": []
+}
