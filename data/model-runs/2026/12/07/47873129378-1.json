@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "runId": "47873129378-1",
+  "trigger": "schedule",
+  "startedAt": "2026-12-07T16:59:23.500Z",
+  "finishedAt": "2026-12-07T16:59:23.702Z",
+  "status": "success",
+  "totals": {
+    "observations": 3039,
+    "eligible": 786,
+    "produced": 4,
+    "duplicates": 782,
+    "manualModels": 0,
+    "failed": 0
+  },
+  "eventIds": [
+    "model-event-f3321837500058652c7f5ebea617f055",
+    "model-event-9f2a85995eb7dc8a299dc1c2a9345790",
+    "model-event-b771d9abd149f1d238e56d90e7a94b85",
+    "model-event-3c70285458276c905ffd07cd45053576"
+  ],
+  "errors": []
+}
