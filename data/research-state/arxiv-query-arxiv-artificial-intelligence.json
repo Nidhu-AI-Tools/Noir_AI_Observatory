@@ -1,9 +1,10 @@
 {
   "schemaVersion": 1,
   "sourceId": "arxiv-query-arxiv-artificial-intelligence",
-  "cursorPublishedAt": "2026-12-04T18:59:39.000Z",
+  "cursorPublishedAt": "2026-12-07T18:59:56.000Z",
   "cursorItemIds": [
-    "arxiv:2612.07980"
+    "arxiv:2612.11716",
+    "arxiv:2612.11717"
   ],
-  "updatedAt": "2026-12-07T16:04:03.949Z"
+  "updatedAt": "2026-12-08T15:50:36.159Z"
 }
