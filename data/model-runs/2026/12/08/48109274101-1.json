@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "runId": "48109274101-1",
+  "trigger": "schedule",
+  "startedAt": "2026-12-08T16:42:49.301Z",
+  "finishedAt": "2026-12-08T16:42:49.606Z",
+  "status": "success",
+  "totals": {
+    "observations": 3078,
+    "eligible": 803,
+    "produced": 17,
+    "duplicates": 786,
+    "manualModels": 0,
+    "failed": 0
+  },
+  "eventIds": [
+    "model-event-df4263bed16238f523726f454657ac86",
+    "model-event-2c2d89ba3197bf0cd87f947a3c7fc077",
+    "model-event-1b1520328abd813dbe0dd82a2ae27b7a",
+    "model-event-f3569da2be40b71e9fe0766b37f0eac2",
+    "model-event-af8deed1cfa9e2b8b349699a7209903c",
+    "model-event-44cd8ed1bd6c8632e63f0f7bd35ce9c6",
+    "model-event-2f367753650dd214d62b40c2b7975330",
+    "model-event-cfe28da09cf49a96b0fa2c920234171a",
+    "model-event-8df76afc78e4d9ba0dce63e8148987d4",
+    "model-event-b187847d7605a80e7dde127496d473c4",
+    "model-event-8061bf50c84fa538124aa7c4f9a470da",
+    "model-event-efd07fae7437ce63f2a5579aab43eb81",
+    "model-event-4de23828f08c7f2f270b53c14073d238",
+    "model-event-44d4bebb71ec2d91c330ce32bf935e0f",
+    "model-event-564740eb69fb4944992472259af1264c",
+    "model-event-ce3bf232c7318e0ce30f2701916370c3",
+    "model-event-d4e6aa3b13d7bef0d5120e41f822c500"
+  ],
+  "errors": []
+}
