@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "sourceId": "github-huggingface-transformers",
-  "lastSuccessfulAt": "2026-12-07T11:30:35.068Z",
+  "lastSuccessfulAt": "2026-12-08T13:11:06.918Z",
   "cursor": {
-    "timestamp": "2026-12-04T02:09:29Z",
+    "timestamp": "2026-12-07T17:05:26Z",
     "externalIdsAtTimestamp": [
-      "468586300"
+      "472603638"
     ]
   },
-  "etag": "W/\"faf2cfd34998dd6d59949eb35abd1e078623ac495a082404599d85f6202f03f2\""
+  "etag": "W/\"ab4eac678a3fb53e11dbb0f12ce1534f6c9b8f6721b4e85f0c42efad34ade0a4\""
 }

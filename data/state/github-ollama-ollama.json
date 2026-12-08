@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "sourceId": "github-ollama-ollama",
-  "lastSuccessfulAt": "2026-12-07T11:30:31.505Z",
+  "lastSuccessfulAt": "2026-12-08T13:11:03.708Z",
   "cursor": {
     "timestamp": "2026-12-05T16:41:42Z",
     "externalIdsAtTimestamp": [
       "469980850"
     ]
   },
-  "etag": "W/\"d79a59f51fde261a2d70d71843d1d85b32b5aab9e74fbb299f12e9dbb25b4b80\""
+  "etag": "W/\"354122a5a4138b0b987048c3ffac5bb7125455a81689e172a0d5422e7bcbacf8\""
 }
