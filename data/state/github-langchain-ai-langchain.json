@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "sourceId": "github-langchain-ai-langchain",
-  "lastSuccessfulAt": "2026-12-09T14:48:51.276Z",
+  "lastSuccessfulAt": "2026-12-10T16:50:06.404Z",
   "cursor": {
-    "timestamp": "2026-12-09T02:15:57Z",
+    "timestamp": "2026-12-09T19:30:08Z",
     "externalIdsAtTimestamp": [
-      "474589023"
+      "475711881"
     ]
   },
-  "etag": "W/\"bc752a8f297c8e76f1bd0a0d661a53e41d4bae2310a58887c3b9758ef12ce27e\""
+  "etag": "W/\"a6a75f3e568b65fa7b2ff45b0a5276f5efe4f9c395df798a8513699f8ba3ff93\""
 }

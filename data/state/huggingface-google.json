@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "sourceId": "huggingface-google",
-  "lastSuccessfulAt": "2026-12-09T14:48:55.198Z",
+  "lastSuccessfulAt": "2026-12-10T16:50:09.852Z",
   "cursor": {
-    "timestamp": "2026-12-07T17:06:51.000Z",
+    "timestamp": "2026-12-09T15:35:40.000Z",
     "externalIdsAtTimestamp": [
-      "6b16dce08beda1cf71c97bb8"
+      "6a97056202b5b0934f7aa66b"
     ]
   }
 }
