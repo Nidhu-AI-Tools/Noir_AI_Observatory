@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "sourceId": "github-qdrant-qdrant",
-  "lastSuccessfulAt": "2026-12-10T16:50:08.097Z",
+  "lastSuccessfulAt": "2026-12-11T18:07:48.293Z",
   "cursor": {
     "timestamp": "2026-12-01T12:51:01Z",
     "externalIdsAtTimestamp": [
       "464652665"
     ]
   },
-  "etag": "W/\"629755fa5d04d05c1c300dbe10f6cb0ad54594265a8bae2e8ff8becf080601e7\""
+  "etag": "W/\"cb453d7762ffbf8085ff0bc997d966920b7a307505b385d541ff6399226dc9b2\""
 }

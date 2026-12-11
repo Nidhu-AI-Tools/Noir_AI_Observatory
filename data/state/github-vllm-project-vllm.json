@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "sourceId": "github-vllm-project-vllm",
-  "lastSuccessfulAt": "2026-12-10T16:50:09.364Z",
+  "lastSuccessfulAt": "2026-12-11T18:07:49.441Z",
   "cursor": {
     "timestamp": "2026-12-08T11:07:57Z",
     "externalIdsAtTimestamp": [
       "473604175"
     ]
   },
-  "etag": "W/\"8c055521c219d9eb7b6c958af3e008080e4307b36e80d9af76896e612432bd38\""
+  "etag": "W/\"c1ee11742f3c16c76981010644c02f9690c3c34152dd2072f15a077ea4a2839a\""
 }
