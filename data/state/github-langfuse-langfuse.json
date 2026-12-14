@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "sourceId": "github-langfuse-langfuse",
-  "lastSuccessfulAt": "2026-12-13T15:57:05.548Z",
+  "lastSuccessfulAt": "2026-12-14T17:22:10.748Z",
   "cursor": {
     "timestamp": "2026-12-11T21:49:19Z",
     "externalIdsAtTimestamp": [
       "478876871"
     ]
   },
-  "etag": "W/\"b7f455b10776eec94d794c51035cade669fcab013cb36b720f0402e16ba1af48\""
+  "etag": "W/\"633db3ac07ee60f4d2aa7167baf095e5a195dfd5fb7ea0db354daa541d0a3a31\""
 }
