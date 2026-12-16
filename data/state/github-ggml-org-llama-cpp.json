@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "sourceId": "github-ggml-org-llama-cpp",
-  "lastSuccessfulAt": "2026-12-15T21:38:07.584Z",
+  "lastSuccessfulAt": "2026-12-16T13:27:11.668Z",
   "cursor": {
-    "timestamp": "2026-12-15T21:17:42Z",
+    "timestamp": "2026-12-16T13:15:57Z",
     "externalIdsAtTimestamp": [
-      "483899309"
+      "484828310"
     ]
   },
-  "etag": "W/\"2ddab6bea8481982756846a7c0376a62324f6f9f60afca99ab732db46f750332\""
+  "etag": "W/\"8aceb94e91326e2623d704702eadb167f111d44837e175ba79adf3c7eb4d48cc\""
 }
