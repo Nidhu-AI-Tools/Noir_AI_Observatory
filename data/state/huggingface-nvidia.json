@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "sourceId": "huggingface-nvidia",
-  "lastSuccessfulAt": "2026-12-16T13:27:16.302Z",
+  "lastSuccessfulAt": "2026-12-17T08:24:55.864Z",
   "cursor": {
-    "timestamp": "2026-12-15T22:51:00.000Z",
+    "timestamp": "2026-12-17T07:13:53.000Z",
     "externalIdsAtTimestamp": [
-      "6aecca8b866dbcc0fe715752"
+      "6b204ae18840722d89d45b15"
     ]
   }
 }
