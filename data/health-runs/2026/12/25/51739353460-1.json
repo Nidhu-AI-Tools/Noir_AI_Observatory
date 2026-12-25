@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "runId": "51739353460-1",
+  "trigger": "schedule",
+  "startedAt": "2026-12-25T06:26:10.259Z",
+  "finishedAt": "2026-12-25T06:26:15.763Z",
+  "status": "success",
+  "totals": {
+    "configured": 8,
+    "attempted": 7,
+    "skipped": 1,
+    "healthy": 6,
+    "degraded": 1,
+    "down": 0,
+    "internalFailures": 0
+  },
+  "monitors": [
+    {
+      "monitorId": "api-api-crossref-org-works",
+      "status": "degraded",
+      "latencyMs": 5204
+    },
+    {
+      "monitorId": "api-api-github-com",
+      "status": "healthy",
+      "latencyMs": 23
+    },
+    {
+      "monitorId": "api-api-jikan-moe-v4-anime-1",
+      "status": "skipped",
+      "latencyMs": 0
+    },
+    {
+      "monitorId": "api-api-open-meteo-com-v1-forecast",
+      "status": "healthy",
+      "latencyMs": 92
+    },
+    {
+      "monitorId": "api-export-arxiv-org-api-query",
+      "status": "healthy",
+      "latencyMs": 92
+    },
+    {
+      "monitorId": "api-huggingface-co-api-models",
+      "status": "healthy",
+      "latencyMs": 95
+    },
+    {
+      "monitorId": "api-jikan-lucashdo-com-health",
+      "status": "healthy",
+      "latencyMs": 192
+    },
+    {
+      "monitorId": "api-pokeapi-co-api-v2-pokemon-pikachu",
+      "status": "healthy",
+      "latencyMs": 87
+    }
+  ]
+}
