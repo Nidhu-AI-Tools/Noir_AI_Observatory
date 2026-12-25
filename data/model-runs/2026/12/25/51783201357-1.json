@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "runId": "51783201357-1",
+  "trigger": "schedule",
+  "startedAt": "2026-12-25T12:13:21.381Z",
+  "finishedAt": "2026-12-25T12:13:21.575Z",
+  "status": "no-op",
+  "totals": {
+    "observations": 3485,
+    "eligible": 896,
+    "produced": 0,
+    "duplicates": 896,
+    "manualModels": 0,
+    "failed": 0
+  },
+  "eventIds": [],
+  "errors": []
+}
