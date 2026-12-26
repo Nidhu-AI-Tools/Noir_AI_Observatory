@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "runId": "51939595080-1",
+  "trigger": "schedule",
+  "startedAt": "2026-12-26T11:13:55.971Z",
+  "finishedAt": "2026-12-26T11:13:56.461Z",
+  "status": "success",
+  "totals": {
+    "configured": 1,
+    "attempted": 1,
+    "skipped": 0,
+    "fetched": 1,
+    "added": 0,
+    "updated": 0,
+    "duplicatesMerged": 0,
+    "failed": 0
+  },
+  "sources": [
+    {
+      "sourceId": "arxiv-query-arxiv-artificial-intelligence",
+      "status": "success",
+      "fetched": 1,
+      "accepted": 0
+    }
+  ]
+}
